@@ -1,0 +1,46 @@
+[sampling]
+long_edge = 1024
+border = 0.04
+minimum_span = 1.5
+bands = 16
+min_pixels = 16
+neutral_percentile = 33
+
+[grouping]
+shadow_probe_lightness = 24.0
+mid_probe_lightness = 48.0
+dark_pixel_lightness = 22.0
+night_dark_fraction = 0.72
+night_median_ceiling = 22.0
+night_high_percentile = 99.0
+night_highlight_span = 25.0
+daylight_median_floor = 29.0
+daylight_axis_limit = 10.0
+indoor_mid_red = 9.0
+indoor_shadow_blue = -10.0
+indoor_mid_yellow = 15.0
+
+# Only automatic lighting classification uses this section. Fractions are
+# relative to the current image or its measured luminance range.
+[spatial_grouping]
+neighbourhood_width = 0.18
+minimum_valid_neighbourhood = 0.50
+exposed_level = 0.30
+local_exposed_fraction = 0.30
+minimum_diffuse_area = 0.14
+minimum_shadow_span_ratio = 0.10
+maximum_highlight_b = 18.0
+maximum_warm_crossover = 20.0
+maximum_midtone_a_spread = 15.0
+
+# Scene L* sampling percentiles. The median is the shared reference.
+shadow_percentile = 10.0
+lower_midtone_percentile = 35.0
+upper_midtone_percentile = 65.0
+highlight_percentile = 85.0
+peak_percentile = 98.0
+
+# Distribution of b* within the bright sample and of a* within midtones.
+highlight_b_percentile = 75.0
+lower_a_percentile = 10.0
+upper_a_percentile = 90.0

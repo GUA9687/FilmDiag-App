@@ -1,0 +1,15 @@
+__pycache__/
+.pytest_cache/
+*.egg-info/
+.venv/
+/build/
+/dist/
+.env
+.env.*
+.filmdiag-settings*
+*.tif
+*.tiff
+*.png
+*.jpg
+*.jpeg
+*.zip

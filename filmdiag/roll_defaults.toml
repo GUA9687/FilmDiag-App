@@ -1,0 +1,46 @@
+# Percentiles and colours refer to encoded sRGB in [0, 1] unless noted.
+[analysis]
+downsample = 4
+border = 0.04
+black_percentile = 0.1
+white_percentile = 99.8
+nikon_black_floor = 0.08
+bins = 14
+bin_percentiles = [0.5, 99.0]
+neutral_percentile = 25
+
+[roll]
+# Boundaries and neutral evidence are measured after setting levels.
+band_edges = [0.0, 0.32, 0.65, 1.0]
+min_frames = 3
+min_cast = 0.025
+min_agreement = 0.7
+
+[curve]
+max_shift = 0.15
+slope_min = 0.5
+slope_max = 2.0
+guard_chroma = [0.15, 0.30]
+min_guard = 0.3
+daylight_strength = 0.5
+indoor_strength = 1.0
+night_strength = [1.0, 0.3]
+night_shadow_end = 0.35
+warm_hue_degrees = 79.0
+warm_keep = 0.40
+
+[finish]
+saturation = 1.05
+contrast = 0.15
+# On frames with substantial near-black area, preserve a short interval below
+# the measured black. Both the threshold and headroom are in leveled sRGB.
+deep_shadow_level = 0.04
+deep_shadow_fraction = 0.10
+shadow_headroom = 0.02
+shadow_toe_end = 0.12
+# End of midtone recovery and black-pedestal fraction deducted from its target.
+shadow_lift_end = 0.35
+backlit_lift_end = 0.55
+fog_deduction = 0.25
+chroma_sigma = 2.2
+sigma_long_edge = 1500

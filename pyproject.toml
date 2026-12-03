@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "filmdiag"
+version = "2.0.0"
+description = "Colour crossover correction and a Windows editor for positive film scans"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.11"
+dependencies = ["numpy", "scipy", "scikit-image", "Pillow>=10.1", "tifffile", "PySide6-Essentials>=6.8,<7"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+build = ["PyInstaller>=6", "pefile"]
+
+[project.scripts]
+filmdiag = "filmdiag.__main__:main"
+
+[project.gui-scripts]
+filmdiag-gui = "filmdiag.gui:main"
+
+[tool.setuptools]
+packages = ["filmdiag"]
+
+[tool.setuptools.package-data]
+filmdiag = ["*.toml"]
